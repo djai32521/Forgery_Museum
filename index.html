@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>위작 감별사 — 빛을 바꿔 그림 밑의 거짓말을 찾는 추리 게임</title>
+<meta name="description" content="적외선, 자외선, 돋보기, 비스듬한 빛으로 그림의 숨은 층을 비춰 보고 진품과 위작을 가려내는 무료 추리 웹 게임. 그림은 모두 코드로 그린 가상의 작품이며 설치와 API 키 없이 플레이할 수 있습니다.">
+<link rel="canonical" href="https://djai32521.github.io/Forgery_Museum/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="위작 감별사 — 빛을 바꿔 그림 밑의 거짓말을 찾는 추리 게임">
+<meta property="og:description" content="1868년 그림 밑에 비행기가? 빛을 바꿔 비추며 위작을 가려내세요. 설치 없이 바로 플레이.">
+<meta property="og:url" content="https://djai32521.github.io/Forgery_Museum/">
+<meta property="og:image" content="https://djai32521.github.io/Forgery_Museum/og.png">
+<meta name="theme-color" content="#1d4038">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231d4038'/><circle cx='44' cy='44' r='26' fill='%235b3df0' stroke='%23d8b36a' stroke-width='9'/><path d='M64 64l22 22' stroke='%23d8b36a' stroke-width='13' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button id="homeBtn" class="brand" data-i18n="appName">위작 감별사</button>
+  <div class="tools"><span id="demoBadge" class="badge" hidden>DEMO</span><button id="soundBtn" aria-label="sound">🔊</button><button id="langBtn" aria-label="language">EN</button><button id="keyBtn" data-i18n="apiKey">API 키</button></div>
+</header>
+<main id="menu">
+  <section class="hero">
+    <div class="copy"><h1 data-i18n="heroT"></h1><p data-i18n="heroD"></p><button id="startBtn" class="primary big"></button></div>
+    <div class="easel"><div id="heroSlot" class="slot"><div id="stage" class="frame"><canvas id="cv" width="800" height="640" aria-label="painting"></canvas><div id="ring" hidden><i></i></div><div id="veil"><span data-i18n="load"></span><i><u id="loadBar"></u></i></div></div></div><div id="heroTools" class="toolbar mini"></div><small class="try" data-i18n="heroTry"></small></div>
+  </section>
+  <section><h2 data-i18n="cases"></h2><div id="wall" class="wall"></div></section>
+  <section class="two"><div class="card" id="mothBox"></div><div class="card" id="aucBox"></div></section>
+  <section><h2 data-i18n="dex"></h2><div id="dex" class="dex"></div></section>
+  <section><h2 data-i18n="talk"></h2><p class="sub" data-i18n="talkD"></p><div id="talk" class="talk"></div></section>
+  <p class="fict" data-i18n="fict"></p>
+</main>
+<section id="desk" hidden>
+  <div class="bar"><b id="dName"></b><div class="clock"><small data-i18n="time"></small><i><u id="dBar"></u></i><b id="dTime"></b></div><span id="dRun"></span><button id="fileBtn" data-i18n="file"></button><button id="quitBtn" data-i18n="quit"></button></div>
+  <aside id="file" class="paper"></aside>
+  <div class="mid"><div id="deskSlot" class="slot"></div><div id="hint" hidden></div></div>
+  <div id="tools" class="toolbar"></div>
+  <div class="acts"><button id="takeBtn" data-i18n="take"></button><button id="judgeBtn" class="primary" data-i18n="judge"></button></div>
+  <aside id="board"><h3 data-i18n="board"></h3><div id="cards"></div></aside>
+</section>
+<div id="sheet" class="over" hidden></div>
+<aside id="ad-slot" hidden></aside>
+<footer><span data-i18n="foot"></span> <a href="https://github.com/djai32521/Forgery_Museum" target="_blank" rel="noopener">GitHub</a>
+</footer>
+<dialog id="keyDlg"><form method="dialog">
+  <h3 data-i18n="keyTitle"></h3><p data-i18n="keyHelp"></p>
+  <label>API Key<input id="keyIn" type="password" autocomplete="off"></label>
+  <label><span data-i18n="model"></span><select id="modelSel"><option value="gemini-4-neon" data-i18n="mNeon"></option><option value="gemini-4-carbon" data-i18n="mCarbon"></option><option value="gemini-helium" data-i18n="mHelium"></option><option value="custom" data-i18n="mCustom"></option></select></label>
+  <input id="modelIn" placeholder="gemini-…" hidden>
+  <div class="row"><button value="cancel" data-i18n="cancel"></button><button id="keySave" value="ok" class="primary" data-i18n="save"></button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
