@@ -54,7 +54,7 @@ export function buildLayers(base, c, T) {
   if (HK) { const [x, y] = A.hatch, left = (c.hand === "L") !== (HK === "mirrorF"), s = left ? 1 : -1; for (let q = 0; q < 3; q++) for (let i = 0; i < 13; i++) { const X = x - 78 + i * 12.5 + q * 7, Y = y - 52 + q * 50; free([[X - s * 17, Y - 27], [X + s * 17, Y + 27]], 3.4, 1, 1); } spot(HK, ["ir"], x, y, 95); }
 
   /* 위작범의 나방 표시 */
-  if (c.trace) { const x = Math.min(890, Math.max(70, A.mark[0])), y = A.mark[1], L = at([...MOTH, ...TRACE[c.trace]], x - 30, y, 0.95), uv = c.tools.includes("uv"); if (uv) { m.strokeStyle = "rgb(0,0,255)"; m.lineWidth = 1.7; L.forEach((p) => line(m, p, 0.5)); } else { n.strokeStyle = ink(1); n.lineWidth = 2.6 * K; L.forEach((p) => line(n, p, K)); } spot("trace", [uv ? "uv" : "ir"], x, y, 62); }
+  if (c.trace) { const x = Math.min(880, Math.max(112, A.mark[0])), y = A.mark[1], L = at([...MOTH, ...TRACE[c.trace]], x - 30, y, 0.95), uv = c.tools.includes("uv"); if (uv) { m.strokeStyle = "rgb(0,0,255)"; m.lineWidth = 1.7; L.forEach((p) => line(m, p, 0.5)); } else { n.strokeStyle = ink(1); n.lineWidth = 2.6 * K; L.forEach((p) => line(n, p, K)); } spot("trace", [uv ? "uv" : "ir"], x, y, 62); }
 
   /* 뒷면 */
   const [B, b] = mk(W, H); b.scale(K, K); b.lineCap = "round"; const re = has("relineN"); b.fillStyle = re ? "#e9e4d6" : "#b89f74"; b.fillRect(0, 0, 1000, 800);
